@@ -17,7 +17,7 @@ BEGIN
 
     RETURN NEW;
 END;
-$$ 
+$$;
 
 CREATE OR REPLACE TRIGGER trigger_verifier_accueil
 BEFORE INSERT OR UPDATE ON accueil
@@ -43,6 +43,7 @@ BEGIN
 
     RETURN NEW;
 END;
+$$;
 
 CREATE OR REPLACE TRIGGER trigger_verifier_animateur
 BEFORE INSERT OR UPDATE ON animateur
