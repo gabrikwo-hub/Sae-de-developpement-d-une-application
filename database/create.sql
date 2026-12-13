@@ -18,7 +18,7 @@ DROP TABLE IF EXISTS Formation CASCADE;
 DROP TABLE IF EXISTS "Bénévoles" CASCADE;
 
 CREATE TABLE Bénévoles(
-                          IdBenevole INT,
+                          IdBenevole SERIAL,
                           Nom VARCHAR(50) NOT NULL,
                           Adresse VARCHAR(50) NOT NULL,
                           NumeroTelephone BIGINT NOT NULL,
@@ -29,25 +29,25 @@ CREATE TABLE Bénévoles(
 );
 
 CREATE TABLE Formation(
-                          IdFormation INT,
+                          IdFormation SERIAL,
                           LibelleFormation VARCHAR(50) NOT NULL,
                           PRIMARY KEY(IdFormation)
 );
 
 CREATE TABLE Centres_d_interêt(
-                                  IdInteret INT,
+                                  IdInteret SERIAL,
                                   LibelleInterêt VARCHAR(50) NOT NULL,
                                   PRIMARY KEY(IdInteret)
 );
 
 CREATE TABLE Sujet(
-                      IdSujet INT,
+                      IdSujet SERIAL,
                       LibelleSujet VARCHAR(50) NOT NULL,
                       PRIMARY KEY(IdSujet)
 );
 
 CREATE TABLE Evenement(
-                          IdEvenement INT,
+                          IdEvenement SERIAL,
                           LibelleEvenement VARCHAR(50) NOT NULL,
                           DateEvenement DATE NOT NULL,
                           lieu TEXT NOT NULL,
@@ -57,7 +57,7 @@ CREATE TABLE Evenement(
 );
 
 CREATE TABLE participant(
-                            IdParticipant INT,
+                            IdParticipant SERIAL,
                             NomParticipant VARCHAR(50) NOT NULL,
                             PrenomParticiapant VARCHAR(50) NOT NULL,
                             EmailParticipant VARCHAR(50) NOT NULL,
@@ -65,13 +65,13 @@ CREATE TABLE participant(
 );
 
 CREATE TABLE Materiel(
-                         IdMat INT,
+                         IdMat SERIAL,
                          LibelleMat VARCHAR(50) NOT NULL,
                          PRIMARY KEY(IdMat)
 );
 
 CREATE TABLE atelier(
-                        IdAtelier INT,
+                        IdAtelier SERIAL,
                         Intitule VARCHAR(50) NOT NULL,
                         DateAtelier DATE NOT NULL,
                         Horaire TIME NOT NULL,
