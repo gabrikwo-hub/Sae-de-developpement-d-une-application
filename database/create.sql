@@ -1,8 +1,7 @@
-
 DROP TABLE IF EXISTS neccesite CASCADE;
 DROP TABLE IF EXISTS a_besoin_de CASCADE;
 DROP TABLE IF EXISTS inscription CASCADE;
-DROP TABLE IF EXISTS necessité CASCADE;
+DROP TABLE IF EXISTS emprunte CASCADE;
 DROP TABLE IF EXISTS est_interessé CASCADE;
 DROP TABLE IF EXISTS formé CASCADE;
 DROP TABLE IF EXISTS animateur CASCADE;
@@ -13,9 +12,9 @@ DROP TABLE IF EXISTS Materiel CASCADE;
 DROP TABLE IF EXISTS participant CASCADE;
 DROP TABLE IF EXISTS Evenement CASCADE;
 DROP TABLE IF EXISTS Sujet CASCADE;
-DROP TABLE IF EXISTS "Centres_d_interêt" CASCADE;
+DROP TABLE IF EXISTS Centres_d_interêt CASCADE;
 DROP TABLE IF EXISTS Formation CASCADE;
-DROP TABLE IF EXISTS "Bénévoles" CASCADE;
+DROP TABLE IF EXISTS Bénévoles CASCADE;
 
 CREATE TABLE Bénévoles(
                           IdBenevole SERIAL,
@@ -128,7 +127,7 @@ CREATE TABLE est_interessé(
                               FOREIGN KEY(IdInteret) REFERENCES Centres_d_interêt(IdInteret)
 );
 
-CREATE TABLE necessité(
+CREATE TABLE emprunte(
                           IdAtelier INT,
                           IdMat INT,
                           PRIMARY KEY(IdAtelier, IdMat),
