@@ -1,0 +1,231 @@
+### ===== AUTHENTIFICATION =====
+
+### Connexion (le compte doit exister dans la table login)
+POST http://localhost:8000/auth_login.php
+Content-Type: application/json
+
+{"email": "test@gmail.com", "password": "testtesttest"}
+
+### Liste des activites
+GET http://localhost:8000/activites.php
+
+### Detail d'un atelier
+GET http://localhost:8000/activite.php?id=1&type=atelier
+
+### Detail d'un evenement
+GET http://localhost:8000/activite.php?id=1&type=evenement
+
+### Affectations (benevoles)
+GET http://localhost:8000/activite_affectations.php?id=1
+
+### Inscriptions (participants)
+GET http://localhost:8000/activite_inscriptions.php?id=1
+
+### Liste d'attente
+GET http://localhost:8000/activite_liste_attente.php?id=1
+
+### Disponibilites (atelier)
+GET http://localhost:8000/activite_disponibilites.php?id=1
+
+### Alertes (atelier)
+GET http://localhost:8000/activite_alertes.php?id=1
+
+### Synthese (atelier)
+GET http://localhost:8000/activite_synthese.php?id=1
+
+### Indicateurs
+GET http://localhost:8000/indicateurs_activites.php
+
+### ===== ACTIVITES : ecriture =====
+
+### Creer une activite
+POST http://localhost:8000/activite_creer.php
+Content-Type: application/json
+
+{
+  "type": "atelier",
+  "libelle": "Atelier test",
+  "date": "2027-02-15",
+  "lieu": "Lyon",
+  "capacite": 10,
+  "nb_min_benevoles": 2,
+  "horaire": "14:00",
+  "description": "Atelier de test",
+  "idsujet": null
+}
+
+### Modifier une activite
+PATCH http://localhost:8000/activite_modifier.php?id=1&type=atelier
+Content-Type: application/json
+
+{"lieu": "Villeurbanne", "capacite": 15}
+
+### Affecter un benevole (adapter le role a ta base)
+POST http://localhost:8000/activite_affecter.php?id=1
+Content-Type: application/json
+
+{"idbenevole": 1, "role": "animateur"}
+
+### Inscrire un participant
+POST http://localhost:8000/activite_inscrire.php?id=1
+Content-Type: application/json
+
+{"nom": "Durand", "prenom": "Paul", "email": "paul.durand@example.com"}
+
+### Annuler une activite (modifie les donnees)
+POST http://localhost:8000/activite_annuler.php?id=1&type=atelier
+
+### ===== FORMATIONS =====
+
+### Liste des formations
+GET http://localhost:8000/formations.php
+
+### Detail d'une formation
+GET http://localhost:8000/formation.php?id=1
+
+### Sessions d'une formation
+GET http://localhost:8000/formation_sessions.php?id=1
+
+### Formations a renouveler
+GET http://localhost:8000/formations_a_renouveler.php
+
+### Creer une formation
+POST http://localhost:8000/formation_creer.php
+Content-Type: application/json
+
+{"libelle": "Premiers secours"}
+
+### ===== BENEVOLES =====
+
+### Liste des benevoles
+GET http://localhost:8000/benevoles.php
+
+### Recherche (les deux filtres sont facultatifs)
+GET http://localhost:8000/benevoles_recherche.php?competence=1&formation=1
+
+### Activites d'un benevole
+GET http://localhost:8000/benevoles_activites.php?id=1
+
+### Disponibilites d'un benevole
+GET http://localhost:8000/benevoles_disponibilites.php?id=1
+
+### Formations d'un benevole
+GET http://localhost:8000/benevoles_formations.php?id=1
+
+### Formations a faire par un benevole
+GET http://localhost:8000/benevoles_formations_a_faire.php?id=1
+
+### ===== COMPETENCES, HABILITATIONS, FORMATIONS =====
+
+### Liste des competences
+GET http://localhost:8000/competences.php
+
+### Toutes les habilitations
+GET http://localhost:8000/habilitations.php
+
+### Habilitations pour les ateliers
+GET http://localhost:8000/habilitations.php?type_activite=atelier
+
+### Benevoles d'une formation
+GET http://localhost:8000/formation_benevoles.php?id=1
+
+### ===== BILANS =====
+
+### Bilans
+GET http://localhost:8000/bilans.php
+
+### Export CSV
+GET http://localhost:8000/bilans_export.php
+
+### ===== AFFECTATIONS (modifie les donnees) =====
+
+### Modifier le role d'une affectation
+PATCH http://localhost:8000/affectation_modifier.php?idatelier=1&idbenevole=1
+Content-Type: application/json
+
+{"role": "animateur"}
+
+### ===== LISTES =====
+
+### Types d'activite
+GET http://localhost:8000/types_activite.php
+
+### Themes
+GET http://localhost:8000/themes.php
+
+### Salles
+GET http://localhost:8000/salles.php
+
+### Materiels
+GET http://localhost:8000/materiels.php
+
+### Participants
+GET http://localhost:8000/participants.php
+
+### ===== INDICATEURS =====
+
+### Benevoles
+GET http://localhost:8000/indicateurs_benevoles.php
+
+### Formations
+GET http://localhost:8000/indicateurs_formations.php
+
+### Participation
+GET http://localhost:8000/indicateurs_participation.php
+
+### Synthese
+GET http://localhost:8000/indicateurs_synthese.php
+
+### ===== MON COMPTE (lancer la requete de connexion en premier !!!) =====
+
+### Mon profil
+GET http://localhost:8000/me.php
+
+### Mes activites
+GET http://localhost:8000/me_activites.php
+
+### Mes formations
+GET http://localhost:8000/me_formations.php
+
+### Mes formations a renouveler
+GET http://localhost:8000/me_formations_a_renouveler.php
+
+### Mes notifications
+GET http://localhost:8000/me_notifications.php
+
+### Declarer ma disponibilite
+PUT http://localhost:8000/ma_disponibilite.php?id=1
+Content-Type: application/json
+
+{"disponible": true}
+
+### ===== INSCRIPTIONS, SESSIONS, SUIVI (modifie les donnees) =====
+
+### Modifier une inscription (adapter le statut a ta base)
+PATCH http://localhost:8000/inscription_modifier.php?id=1
+Content-Type: application/json
+
+{"statut": "confirmee"}
+
+### Promouvoir une inscription en liste d'attente
+POST http://localhost:8000/inscription_promouvoir.php?id=1
+
+### Creer une session de formation
+POST http://localhost:8000/session_creer.php?id=1
+Content-Type: application/json
+
+{"date": "2027-03-10", "lieu": "Lyon", "capacite": 12}
+
+### Inscrire un benevole a une session
+POST http://localhost:8000/session_inscrire.php?id=1
+Content-Type: application/json
+
+{"idbenevole": 1}
+
+### Modifier un suivi de formation
+PATCH http://localhost:8000/suivi_modifier.php?idbenevole=1&idformation=1
+Content-Type: application/json
+
+{"date_formation": "2026-11-15", "date_renouvellement": "2028-11-15", "absence": false}
+
+
