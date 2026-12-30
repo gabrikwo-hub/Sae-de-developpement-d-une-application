@@ -1,13 +1,13 @@
 <?php
 
-require_once __DIR__ . "/Connexion.php";
+require_once __DIR__ . '/../api/config/db.php';
 
 // Vérifier que le formulaire a été envoyé
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Récupérer les données
     $email = trim($_POST["email"] ?? "");
-    $motDePasse = $_POST["mot_de_passe"] ?? "";
+    $motDePasse = $_POST["password"] ?? "";
 
     // Vérifier les données
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {

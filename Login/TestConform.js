@@ -6,7 +6,7 @@ formulaire.addEventListener("submit", async function(e) {
 
     const donnees = new FormData(formulaire);
 
-    const reponse = await fetch("Login.php", {
+    const reponse = await fetch("/../api/auth_login.php", {
         method: "POST",
         body: donnees
     });
