@@ -1,60 +1,105 @@
 <?php
-// POST /auth/login
+
 declare(strict_types=1);
 
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Authorization");
+session_start();
+
 header("Content-Type: application/json; charset=UTF-8");
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit();
-}
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+// Vérifier la méthode HTTP
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
-    echo json_encode(['status' => 'error', 'message' => 'Use POST'], JSON_UNESCAPED_UNICODE);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Méthode non autorisée."
+    ]);
     exit;
 }
 
 require_once __DIR__ . '/config/db.php';
 
-$input = json_decode(file_get_contents('php://input'), true) ?? [];
+// Récupérer les données
+$email = trim($_POST["email"] ?? "");
+$motDePasse = $_POST["password"] ?? "";
 
-foreach (['email', 'password'] as $field) {
-    if (!isset($input[$field]) || $input[$field] === '') {
-        http_response_code(400);
-        echo json_encode(['status' => 'error', 'message' => "Missing field: $field"], JSON_UNESCAPED_UNICODE);
-        exit;
-    }
+// Vérifier les données
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Email invalide."
+    ]);
+    exit;
+}
+
+if (strlen($motDePasse) < 12) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Le mot de passe doit contenir au moins 12 caractères."
+    ]);
+    exit;
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT mdp FROM login WHERE maillogin = ?');
-    $stmt->execute([$input['email']]);
-    $hash = $stmt->fetchColumn();
 
-    if (!$hash || !password_verify((string) $input['password'], $hash)) {
-        http_response_code(401);
-        echo json_encode(['status' => 'error', 'message' => 'Wrong email or password.'], JSON_UNESCAPED_UNICODE);
-        exit;
+    // Vérifier si le compte existe
+    $compte = "SELECT MailLogin, Mdp AS mot_de_passe
+               FROM Login
+               WHERE MailLogin = :email";
+
+    $stmt = $pdo->prepare($compte);
+    $stmt->execute([":email" => $email]);
+
+    $utilisateur = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($utilisateur !== false) {
+
+        // Connexion
+        if (!password_verify($motDePasse, $utilisateur["mot_de_passe"])) {
+            echo json_encode([
+                "status" => "error",
+                "message" => "Mot de passe incorrect."
+            ]);
+            exit;
+        }
+
+    } else {
+
+        // Création de compte
+        $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO Login (Mdp, MailLogin)
+                VALUES (:mot_de_passe, :email)";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            ":email" => $email,
+            ":mot_de_passe" => $hash
+        ]);
     }
 
-    session_start();
+    // Connexion ou inscription réussie
     session_regenerate_id(true);
-    $_SESSION['email'] = $input['email'];
+    $_SESSION['email'] = $email;
 
-    echo json_encode(['status' => 'success', 'email' => $input['email']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    echo json_encode([
+        "status" => "success",
+        "message" => "Connexion réussie !",
+        "redirect" => "compte.html"
+    ]);
+
+    exit;
 
 } catch (PDOException $e) {
-    error_log("Database error in auth_login.php: " . $e->getMessage());
 
-    // 23505 = already exists, 23503 = unknown id, P0001 = our RAISE EXCEPTION
-    $codes = ['23505' => 409, '23503' => 400, '23502' => 400, '23514' => 400,
-              '22P02' => 400, '22007' => 400, '22008' => 400, '22001' => 400, 'P0001' => 409];
-    http_response_code($codes[$e->getCode()] ?? 500);
+    error_log("Erreur SQL : " . $e->getMessage());
+
+    http_response_code(500);
+
     echo json_encode([
-        'status'  => 'error',
-        'message' => isset($codes[$e->getCode()]) ? 'Request refused: check your data.' : 'Internal server error.'
-    ], JSON_UNESCAPED_UNICODE);
+        "status" => "error",
+        "message" => "Une erreur est survenue."
+    ]);
+
+    exit;
 }

@@ -1,17 +1,31 @@
 const formulaire = document.querySelector("#ConnexionTableau");
 
-//Permet d'afficher les différents messages d'erreur sans bloquer la page
-formulaire.addEventListener("submit", async function(e) {
-    e.preventDefault();
+if (formulaire) {
+    formulaire.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const donnees = new FormData(formulaire);
+        const message = document.querySelector("#message");
+        message.textContent = "Veuillez patienter...";
+        try {
+            const reponse = await fetch("../api/auth_login.php", {
+                method: "POST",
+                body: donnees
+            });
 
-    const donnees = new FormData(formulaire);
+            const data = await reponse.json();
 
-    const reponse = await fetch("/../api/auth_login.php", {
-        method: "POST",
-        body: donnees
+            if (data.status === "success") {
+                window.location.href = data.redirect;
+            } else {
+                message.textContent = data.message;
+            }
+
+        } catch (error) {
+            console.error("Erreur :", error);
+            message.textContent =
+                "Erreur de communication avec le serveur.";
+        }
     });
-
-    const resultat = await reponse.text();
-
-    document.querySelector("#message").textContent = resultat;
-});
+} else {
+    console.error("Formulaire ConnexionTableau introuvable.");
+}
