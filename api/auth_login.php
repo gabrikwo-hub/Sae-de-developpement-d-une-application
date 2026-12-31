@@ -85,7 +85,7 @@ try {
     echo json_encode([
         "status" => "success",
         "message" => "Connexion réussie !",
-        "redirect" => "compte.html"
+        "redirect" => "pageCompte/compte.html"
     ]);
 
     exit;

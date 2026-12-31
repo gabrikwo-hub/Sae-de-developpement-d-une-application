@@ -3,7 +3,7 @@ session_start();
 
 // Vérifier si l'utilisateur est connecté
 if (!isset($_SESSION['email'])) {
-    header("Location: inscription.html");
+    header("Location: ../LoginPage.html");
     exit;
 }
 

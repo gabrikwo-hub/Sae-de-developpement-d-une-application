@@ -1,5 +1,7 @@
+import {chargerCompte} from "./compte.js";
+
 document.addEventListener("DOMContentLoaded", () => {
-    fetch("../api/me.php", {
+    fetch("../../api/me.php", {
         method: "GET",
         credentials: "same-origin"
     })
@@ -10,21 +12,21 @@ document.addEventListener("DOMContentLoaded", () => {
             return response.json();
         })
 
-        .then(result => {
+        .then(async result => {
             if (result.status === "success") {
                 const utilisateur = result.data;
-
-                console.log(utilisateur);
-
                 document.getElementById("LoginPrenom").textContent =
                     utilisateur.prenom;
+
+                //charger les éléments avec compte.js
+                await chargerCompte();
             } else {
-                window.location.href = "inscription.html";
+                window.location.href = "../LoginPage.html";
             }
         })
 
         .catch(error => {
             console.error("Erreur :", error);
-            window.location.href = "inscription.html";
+            window.location.href = "../LoginPage.html";
         });
 });
